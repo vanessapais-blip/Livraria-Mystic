@@ -124,12 +124,6 @@
       letter-spacing: .3px;
     }
 
-    .logo img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-
     .link-livros {
       display: inline-flex;
       align-items: center;
@@ -149,6 +143,34 @@
     .link-livros:hover {
       background: #302315;
       border-color: var(--gold);
+    }
+
+    .links-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .link-convidado {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 17px;
+      color: #e1e1e1;
+      background: #55585d;
+      border: 1px solid #686b70;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .link-convidado:hover {
+      color: #fff;
+      background: #686b70;
+      border-color: #85888d;
     }
 
     /* MENU LATERAL */
@@ -863,15 +885,15 @@
         font-size: 23px;
       }
 
-      .logo img {
-        width: 29px;
-        height: 29px;
+      .link-livros,
+      .link-convidado {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 13px;
       }
 
-      .link-livros {
-        min-height: 38px;
-        padding: 8px 13px;
-        font-size: 13px;
+      .links-cabecalho {
+        gap: 6px;
       }
 
       main {
@@ -1016,14 +1038,14 @@
         font-size: 20px;
       }
 
-      .logo img {
-        width: 26px;
-        height: 26px;
+      .link-livros,
+      .link-convidado {
+        padding: 8px 8px;
+        font-size: 12px;
       }
 
-      .link-livros {
-        padding: 8px 9px;
-        font-size: 12px;
+      .links-cabecalho {
+        gap: 4px;
       }
 
       main {
@@ -1138,12 +1160,14 @@
       </button>
 
       <a class="logo" href="home.html" aria-label="Mystic — Início">
-        <img src="logo-mystic.jpg" alt="Logo da Mystic">
         <span>Mystic</span>
       </a>
     </div>
 
-    <a class="link-livros" href="livros.html">Livros</a>
+    <nav class="links-cabecalho" aria-label="Acesso rápido">
+      <a class="link-livros" href="livros.html">Livros</a>
+      <a class="link-convidado" href="login.html">Convidado</a>
+    </nav>
   </header>
 
   <!-- FUNDO DO MENU -->
