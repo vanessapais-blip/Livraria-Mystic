@@ -124,6 +124,115 @@
       letter-spacing: .3px;
     }
 
+    .links-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    /* IDENTIFICAÇÃO DE NÍVEL */
+    .nivel-resumo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 205px;
+      padding: 7px 10px;
+      color: #dff6ff;
+      background: linear-gradient(135deg, rgba(9, 35, 52, .96), rgba(13, 48, 68, .92));
+      border: 1px solid rgba(125, 211, 252, .55);
+      border-radius: 9px;
+      box-shadow: 0 0 16px rgba(56, 189, 248, .08);
+    }
+
+    .nivel-sigla {
+      flex: 0 0 31px;
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      color: #062334;
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .nivel-info {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .nivel-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .65px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nivel-percentual {
+      color: #7dd3fc;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nivel-trilho {
+      width: 100%;
+      height: 5px;
+      overflow: hidden;
+      background: rgba(186, 230, 253, .16);
+      border-radius: 999px;
+    }
+
+    .nivel-progresso {
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #bae6fd);
+      border-radius: inherit;
+      box-shadow: 0 0 8px rgba(56, 189, 248, .45);
+    }
+
+    .botao-niveis {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: #bae6fd;
+      background: rgba(125, 211, 252, .08);
+      border: 1px solid rgba(125, 211, 252, .3);
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+
+    .botao-niveis:hover {
+      background: rgba(125, 211, 252, .18);
+      border-color: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .botao-niveis svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .link-livros {
       display: inline-flex;
       align-items: center;
@@ -143,34 +252,6 @@
     .link-livros:hover {
       background: #302315;
       border-color: var(--gold);
-    }
-
-    .links-cabecalho {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .link-convidado {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 9px 17px;
-      color: #e1e1e1;
-      background: #55585d;
-      border: 1px solid #686b70;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: background .2s, border-color .2s;
-    }
-
-    .link-convidado:hover {
-      color: #fff;
-      background: #686b70;
-      border-color: #85888d;
     }
 
     /* MENU LATERAL */
@@ -885,15 +966,42 @@
         font-size: 23px;
       }
 
-      .link-livros,
-      .link-convidado {
+      .link-livros {
         min-height: 38px;
         padding: 8px 12px;
         font-size: 13px;
       }
 
       .links-cabecalho {
+        gap: 7px;
+      }
+
+      .nivel-resumo {
+        min-width: 150px;
         gap: 6px;
+        padding: 5px 6px;
+      }
+
+      .nivel-sigla {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+        font-size: 10px;
+      }
+
+      .nivel-linha {
+        font-size: 8px;
+        letter-spacing: .3px;
+      }
+
+      .nivel-percentual {
+        font-size: 9px;
+      }
+
+      .botao-niveis {
+        width: 26px;
+        height: 26px;
+        flex-basis: 26px;
       }
 
       main {
@@ -1038,14 +1146,35 @@
         font-size: 20px;
       }
 
-      .link-livros,
-      .link-convidado {
+      .link-livros {
         padding: 8px 8px;
         font-size: 12px;
       }
 
       .links-cabecalho {
+        gap: 5px;
+      }
+
+      .nivel-resumo {
+        min-width: 125px;
         gap: 4px;
+        padding: 4px;
+      }
+
+      .nivel-sigla {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+      }
+
+      .nivel-linha {
+        font-size: 7px;
+      }
+
+      .botao-niveis {
+        width: 23px;
+        height: 23px;
+        flex-basis: 23px;
       }
 
       main {
@@ -1164,9 +1293,26 @@
       </a>
     </div>
 
-    <nav class="links-cabecalho" aria-label="Acesso rápido">
+    <nav class="links-cabecalho" aria-label="Nível e acesso aos livros">
+      <div class="nivel-resumo" aria-label="Beginner, nível 1, progresso demonstrativo de 35 por cento">
+        <span class="nivel-sigla" title="Beginner">BG</span>
+        <div class="nivel-info">
+          <div class="nivel-linha">
+            <span>Beginner · Nível 1</span>
+            <span class="nivel-percentual">35%</span>
+          </div>
+          <div class="nivel-trilho" role="progressbar" aria-label="Progresso do nível Beginner" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+            <div class="nivel-progresso"></div>
+          </div>
+        </div>
+        <a class="botao-niveis" href="niveis.html" aria-label="Pesquisar e ver níveis" title="Ver níveis">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.3"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+        </a>
+      </div>
       <a class="link-livros" href="livros.html">Livros</a>
-      <a class="link-convidado" href="index.html">Convidado</a>
     </nav>
   </header>
 
