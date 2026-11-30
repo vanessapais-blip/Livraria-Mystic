@@ -1,216 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta name="theme-color" content="#090909">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Livraria Mystic</title>
-
-  <meta
-    name="description"
-    content="Explore o universo literário da Livraria Mystic."
-  >
-
-  <style>
-    :root {
-      --fundo: #090909;
-      --dourado: #d4af67;
-      --dourado-claro: #f0d99b;
-      --texto: #f5f0e6;
-      --texto-suave: #aaa49a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-
-      background:
-        radial-gradient(
-          ellipse at top,
-          #292114 0,
-          #111 42%,
-          var(--fundo) 78%
-        );
-
-      color: var(--texto);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 440px;
-      padding: 35px;
-
-      background: #151515;
-      border: 1px solid #3a3124;
-      border-radius: 20px;
-
-      text-align: center;
-
-      box-shadow:
-        0 18px 55px rgba(0, 0, 0, 0.6);
-    }
-
-    .marca {
-      margin-bottom: 12px;
-
-      color: var(--dourado);
-
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .descricao {
-      margin-bottom: 25px;
-
-      color: var(--texto-suave);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .carregando {
-      margin-bottom: 25px;
-
-      color: var(--dourado-claro);
-      font-size: 14px;
-    }
-
-    .botao {
-      display: block;
-      width: 100%;
-      padding: 14px;
-
-      background: linear-gradient(
-        135deg,
-        var(--dourado-claro),
-        var(--dourado)
-      );
-
-      border: none;
-      border-radius: 9px;
-
-      color: #17130b;
-      font-size: 15px;
-      font-weight: bold;
-
-      text-decoration: none;
-      cursor: pointer;
-
-      transition: filter 0.2s;
-    }
-
-    .botao:hover {
-      filter: brightness(1.08);
-    }
-
-    .login {
-      display: inline-block;
-      margin-top: 20px;
-
-      color: var(--dourado);
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    .login:hover {
-      color: var(--dourado-claro);
-      text-decoration: underline;
-    }
-
-    .rodape {
-      margin-top: 25px;
-
-      color: #77716a;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 28px 22px;
-      }
-
-      .marca {
-        font-size: 23px;
-      }
-    }
-  </style>
-
-  <!-- Redirecionamento automático para home.html -->
-  <meta
-    http-equiv="refresh"
-    content="0; url=home.html"
-  >
 
   <script>
     window.location.replace("home.html");
   </script>
+
+  <meta
+    http-equiv="refresh"
+    content="0; url=home.html"
+  >
 </head>
-
 <body>
-
-  <main class="container">
-
-    <header>
-      <div class="marca">
-        LIVRARIA MYSTIC
-      </div>
-
-      <p class="descricao">
-        Um universo de histórias espera por você.
-      </p>
-    </header>
-
-    <p class="carregando">
-      Preparando sua jornada literária...
-    </p>
-
-    <!-- Botão para a página inicial -->
-    <a
-      href="home.html"
-      class="botao"
-    >
-      Entrar na Livraria Mystic
-    </a>
-
-    <!-- Acesso à página de login -->
-    <a
-      href="login.html"
-      class="login"
-    >
-      Entrar na minha conta
-    </a>
-
-    <footer class="rodape">
-      © <span id="ano"></span> Livraria Mystic.<br>
-      Sua próxima história começa aqui.
-    </footer>
-
-  </main>
-
-  <script>
-    "use strict";
-
-    document.getElementById("ano").textContent =
-      new Date().getFullYear();
-  </script>
-
+  <p>
+    Redirecionando para a Livraria Mystic...
+    <a href="home.html">Clique aqui se não abrir automaticamente.</a>
+  </p>
 </body>
 </html>
