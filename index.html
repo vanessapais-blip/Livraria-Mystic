@@ -259,21 +259,20 @@
       align-items: center;
       justify-content: center;
       min-height: 40px;
-      padding: 9px 16px;
-      color: #171109;
-      background: linear-gradient(110deg, #d6a251, #f4d18e);
-      border: 1px solid var(--gold);
+      padding: 9px 15px;
+      color: #d8cbbb;
+      background: transparent;
+      border: 1px solid #493622;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
       text-decoration: none;
-      white-space: nowrap;
-      transition: filter .2s, transform .2s;
+      transition: color .2s, background .2s, border-color .2s;
     }
 
     .link-convidado:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+      color: var(--gold-light);
+      background: #211a12;
+      border-color: var(--gold);
     }
 
     /* MENU LATERAL */
@@ -526,6 +525,48 @@
       box-shadow: 0 0 0 3px rgba(214, 162, 81, .1);
     }
 
+
+    .generos-livros {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .generos-legenda {
+      width: 100%;
+      margin-bottom: 2px;
+      color: #a99a86;
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .tag-genero {
+      min-height: 33px;
+      padding: 7px 13px;
+      color: #d8cbbb;
+      background: #19130d;
+      border: 1px solid #493622;
+      border-radius: 999px;
+      font-size: 12px;
+      transition: color .2s, background .2s, border-color .2s, transform .2s;
+    }
+
+    .tag-genero:hover {
+      color: var(--gold-light);
+      border-color: #8a6b37;
+      transform: translateY(-1px);
+    }
+
+    .tag-genero.ativo {
+      color: #171109;
+      background: linear-gradient(110deg, #d6a251, #f4d18e);
+      border-color: var(--gold-light);
+      font-weight: bold;
+    }
+
     /* TÍTULOS DE SEÇÃO */
 
     .cabecalho-secao {
@@ -578,54 +619,6 @@
     .capa {
       height: 175px;
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      margin-bottom: 17px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at center, rgba(214, 162, 81, .13), transparent 72%),
-        #100d09;
-      border: 1px solid #392b1c;
-      border-radius: 10px;
-    }
-
-    .capa svg {
-      width: 68px;
-      height: 68px;
-      fill: none;
-      stroke: #d0a45b;
-      stroke-width: 1.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .capa-principal {
-      background:
-        radial-gradient(ellipse at center, rgba(65, 75, 115, .32), transparent 75%),
-        #111019;
-    }
-
-    .capa-principal svg {
-      stroke: var(--gold-light);
-    }
-
-    .card h3 {
-      margin-bottom: 8px;
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
-      font-weight: normal;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-
-    .card p {
-      margin-bottom: 20px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-          flex-shrink: 0;
       display: grid;
       place-items: center;
       margin-bottom: 17px;
@@ -993,9 +986,10 @@
         padding: 8px 12px;
         font-size: 13px;
       }
+
       .link-convidado {
         min-height: 38px;
-        padding: 8px 10px;
+        padding: 8px 9px;
         font-size: 12px;
       }
 
@@ -1003,8 +997,12 @@
         gap: 7px;
       }
 
+      .link-livros {
+        display: none;
+      }
+
       .nivel-resumo {
-        min-width: 150px;
+        min-width: 125px;
         gap: 6px;
         padding: 5px 6px;
       }
@@ -1183,9 +1181,23 @@
       }
 
       .nivel-resumo {
-        min-width: 125px;
+        min-width: 105px;
         gap: 4px;
         padding: 4px;
+      }
+
+      .nivel-info {
+        overflow: hidden;
+      }
+
+      .nivel-linha span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .link-convidado {
+        padding: 8px 7px;
+        font-size: 11px;
       }
 
       .nivel-sigla {
@@ -1548,6 +1560,18 @@
           aria-label="Pesquisar livros"
           autocomplete="off"
         >
+        <div class="generos-livros" id="filtrosGeneros" aria-label="Filtrar livros por gênero">
+          <span class="generos-legenda">Explore por gênero</span>
+          <button class="tag-genero ativo" type="button" data-genero="todos" aria-pressed="true">Todos</button>
+          <button class="tag-genero" type="button" data-genero="romance" aria-pressed="false">Romance</button>
+          <button class="tag-genero" type="button" data-genero="fantasia" aria-pressed="false">Fantasia</button>
+          <button class="tag-genero" type="button" data-genero="aventura" aria-pressed="false">Aventura</button>
+          <button class="tag-genero" type="button" data-genero="misterio" aria-pressed="false">Mistério</button>
+          <button class="tag-genero" type="button" data-genero="ficcao cientifica" aria-pressed="false">Ficção científica</button>
+          <button class="tag-genero" type="button" data-genero="classico" aria-pressed="false">Clássicos</button>
+          <button class="tag-genero" type="button" data-genero="drama" aria-pressed="false">Drama</button>
+          <button class="tag-genero" type="button" data-genero="terror" aria-pressed="false">Terror</button>
+        </div>
       </section>
 
       <section aria-labelledby="tituloLivros">
@@ -1559,6 +1583,7 @@
         <div class="livros" id="listaLivros">
           <article
             class="card"
+            data-generos="classico aventura fantasia"
             data-titulo="o pequeno príncipe antoine de saint-exupéry clássico aventura fantasia"
           >
             <div class="capa capa-principal" aria-hidden="true">
@@ -1575,6 +1600,7 @@
 
           <article
             class="card"
+            data-generos="todos"
             data-titulo="novos livros em breve biblioteca leitura novidades"
           >
             <div class="capa" aria-hidden="true">
@@ -1591,6 +1617,7 @@
 
           <article
             class="card"
+            data-generos="fantasia romance aventura"
             data-titulo="novas histórias em breve novidades histórias fantasia romance"
           >
             <div class="capa" aria-hidden="true">
@@ -1893,6 +1920,19 @@
     const pesquisaLivros = document.getElementById("pesquisaLivros");
     const cardsLivros = document.querySelectorAll("#listaLivros .card");
     const semResultados = document.getElementById("semResultados");
+    let generoSelecionado = "todos";
+
+    document.querySelectorAll("#filtrosGeneros .tag-genero").forEach(function(tag) {
+      tag.addEventListener("click", function() {
+        generoSelecionado = tag.dataset.genero || "todos";
+        document.querySelectorAll("#filtrosGeneros .tag-genero").forEach(function(item) {
+          const ativo = item === tag;
+          item.classList.toggle("ativo", ativo);
+          item.setAttribute("aria-pressed", String(ativo));
+        });
+        atualizarPesquisa();
+      });
+    });
 
     function normalizarTexto(texto) {
       return texto
@@ -1906,7 +1946,10 @@
       let encontrados = 0;
       document.querySelectorAll("#listaLivros .card").forEach(function(card) {
         const texto = normalizarTexto((card.dataset.titulo || "") + " " + card.textContent);
-        const corresponde = texto.includes(termo);
+        const generos = normalizarTexto(card.dataset.generos || "");
+        const correspondeTexto = texto.includes(termo);
+        const correspondeGenero = generoSelecionado === "todos" || generos.includes(generoSelecionado);
+        const corresponde = correspondeTexto && correspondeGenero;
         card.style.display = corresponde ? "flex" : "none";
         if (corresponde) encontrados++;
       });
@@ -2101,6 +2144,9 @@
         ler(KEYS.livros, []).forEach(livro => {
           const card = document.createElement("article"); card.className = "card"; card.dataset.mysticAdmin = "true";
           card.dataset.titulo = (livro.titulo + " " + livro.autor + " " + livro.descricao).toLocaleLowerCase("pt-BR");
+          const textoGenero = normalizarTexto(card.dataset.titulo);
+          const generosDetectados = ["romance", "fantasia", "aventura", "misterio", "ficcao cientifica", "classico", "drama", "terror"].filter(g => textoGenero.includes(g.replace("-", " ")) || textoGenero.includes(g));
+          card.dataset.generos = generosDetectados.join(" ");
           const cover = document.createElement("div"); cover.className = "capa";
           const symbol = document.createElement("span"); symbol.textContent = "✦"; symbol.style.cssText = "font-size:48px;color:var(--gold-light)";
           cover.append(symbol);
@@ -2117,7 +2163,9 @@
         let count = 0;
         document.querySelectorAll("#listaLivros .card").forEach(card => {
           const text = normalizarTexto((card.dataset.titulo || "") + " " + card.textContent);
-          const match = text.includes(term); card.style.display = match ? "flex" : "none";
+          const generos = normalizarTexto(card.dataset.generos || "");
+          const match = text.includes(term) && (generoSelecionado === "todos" || generos.includes(generoSelecionado));
+          card.style.display = match ? "flex" : "none";
           if (match) count++;
         });
         semResultados.hidden = count > 0;
